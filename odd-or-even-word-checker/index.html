@@ -1,0 +1,25 @@
+#The home page with the form where the user types a word. It shows an error message or the odd/even result after submission.
+{% extends "base.html" %}
+{% block content %}
+<h1>Is your word odd or even?</h1>
+<p>Enter a word with 14 characters or fewer.</p>
+
+<form method="post" action="{{ url_for('index') }}" class="row g-2 mb-3">
+  <div class="col-auto">
+    <input type="text" name="word" class="form-control" maxlength="40" placeholder="Type a word" required>
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Check</button>
+  </div>
+</form>
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+{% if result %}
+  <div class="alert alert-success">
+    "{{ result.word }}" has {{ result.length }} characters, so it is <strong>{{ result.kind }}</strong>.
+  </div>
+{% endif %}
+{% endblock %}

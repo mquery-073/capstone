@@ -1,0 +1,29 @@
+#The home page with the form for the two options. After submission it shows an error or the coin result and which option to pick.
+{% extends "base.html" %}
+{% block content %}
+<h1>Can't decide? Flip a coin!</h1>
+<p>Enter two options. Heads picks option 1 and tails picks option 2.</p>
+
+<form method="post" action="{{ url_for('index') }}" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <input type="text" name="option1" class="form-control" placeholder="Option 1" required>
+  </div>
+  <div class="col-md-4">
+    <input type="text" name="option2" class="form-control" placeholder="Option 2" required>
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Flip the coin</button>
+  </div>
+</form>
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+{% if result %}
+  <div class="alert alert-success">
+    The coin landed on <strong>{{ result.flip }}</strong>,
+    so you should pick <strong>{{ result.choice }}</strong>.
+  </div>
+{% endif %}
+{% endblock %}

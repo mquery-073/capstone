@@ -1,0 +1,17 @@
+#Lists every word checked so far, using the Python list passed in by the history route.
+{% extends "base.html" %}
+{% block content %}
+<h1>History</h1>
+{% if history %}
+  <table class="table table-striped">
+    <thead><tr><th>Word</th><th>Characters</th><th>Result</th></tr></thead>
+    <tbody>
+    {% for item in history %}
+      <tr><td>{{ item.word }}</td><td>{{ item.length }}</td><td>{{ item.kind }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No words checked yet. Try one on the Home page.</p>
+{% endif %}
+{% endblock %}

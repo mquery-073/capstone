@@ -1,0 +1,22 @@
+#Lists every past flip, using the Python list passed in by the history route.
+{% extends "base.html" %}
+{% block content %}
+<h1>History</h1>
+{% if history %}
+  <table class="table table-striped">
+    <thead><tr><th>Option 1</th><th>Option 2</th><th>Coin</th><th>You should pick</th></tr></thead>
+    <tbody>
+    {% for item in history %}
+      <tr>
+        <td>{{ item.option1 }}</td>
+        <td>{{ item.option2 }}</td>
+        <td>{{ item.flip }}</td>
+        <td>{{ item.choice }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No flips yet. Try one on the Home page.</p>
+{% endif %}
+{% endblock %}

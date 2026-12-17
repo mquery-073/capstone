@@ -1,0 +1,20 @@
+#A simple page that explains what the app does.
+{% extends "base.html" %}
+{% block content %}
+<h1>About</h1>
+<p>This small Flask app checks whether a word of 14 characters or fewer
+has an odd or even number of characters.</p>
+{% endblock %}
+
+#Odd or Even Word Checker
+
+## What it does
+The user gives the app a word that must be 14 characters or less. If it is 14 characters or less, the program determines if the word has an odd or even amount of characters. If the word does not meet the requirements, the app returns an error message.
+
+## How I used AI
+I gave it the prompt “The user enters a word that is 14 characters or less. If the word is 14 characters or less, the program determines if the word has an odd or even amount of characters”.
+
+
+## How to run it
+pip install -r requirements.txt
+python app.py
